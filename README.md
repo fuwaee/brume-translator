@@ -158,4 +158,8 @@ scripts/
 
 ## License
 
-No license file is included yet. Add one before distributing the source publicly. Third-party components (sherpa-onnx, llama.cpp, ONNX Runtime, NVIDIA runtime, models) keep their own licenses; downloaded model licenses are listed in the model library.
+Brume is released under the [MIT License](LICENSE.md).
+
+You may use, copy, modify, fork, distribute and sell copies of the software, provided the copyright notice and this permission notice are included in all copies. The software comes without warranty.
+
+Third-party components (sherpa-onnx, llama.cpp, ONNX Runtime, NVIDIA runtime, models) keep their own licenses; downloaded model licenses are listed in the model library.

@@ -3,6 +3,7 @@ name = "brume"
 version = "0.1.0"
 description = "Traduction vocale en temps réel pour VRChat"
 authors = ["Brume"]
+license = "MIT"
 edition = "2021"
 
 [lib]
