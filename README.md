@@ -4,6 +4,12 @@ Real-time voice translation for VRChat. Brume captures your microphone (or what 
 
 Everything runs locally: no account, no cloud service.
 
+## Download
+
+Windows installer: see the [Releases page](https://github.com/fuwaee/brume-translator/releases/latest). Download `Brume_0.1.0_x64-setup.exe` and run it. The installer includes the CPU-only version; CUDA can be added later from the app.
+
+## Tech stack
+
 - **Front end:** React 19, TypeScript, Vite 6, Tailwind CSS v4
 - **UI components:** shadcn/ui (Button, Select), Radix Dialog, Lucide icons, Geist fonts
 - **Desktop shell:** Tauri v2 (Rust)
