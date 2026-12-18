@@ -1,0 +1,7 @@
+# Les bibliothèques natives (sherpa-onnx CUDA + runtime NVIDIA) sont installées
+# par scripts/setup-sherpa-cuda.mjs : les .lib dans src-tauri/native/sherpa-onnx-cuda/lib,
+# les DLL dans src-tauri/native/sherpa-onnx-cuda/bin et src-tauri/native/nvidia-cuda/lib.
+# `relative = true` résout le chemin depuis src-tauri (parent du dossier .cargo)
+# et fournit un chemin absolu au build de sherpa-onnx-sys et de vox.
+[env]
+SHERPA_ONNX_LIB_DIR = { value = "native/sherpa-onnx-cuda/lib", relative = true }

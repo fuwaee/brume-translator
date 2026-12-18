@@ -1,0 +1,46 @@
+{
+  "name": "brume",
+  "private": true,
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fuwaee/brume-translator.git"
+  },
+  "homepage": "https://github.com/fuwaee/brume-translator#readme",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "setup:runtime": "node scripts/setup-runtime.mjs",
+    "pretauri": "node scripts/gen-icon.mjs && node scripts/setup-runtime.mjs",
+    "tauri": "tauri",
+    "icons": "node scripts/gen-icon.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.1.0",
+    "@fontsource-variable/geist-mono": "^5.1.0",
+    "@radix-ui/react-dialog": "^1.1.11",
+    "@radix-ui/react-select": "^2.2.2",
+    "@radix-ui/react-slot": "^1.2.0",
+    "@tauri-apps/api": "^2.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.0",
+    "tw-animate-css": "^1.2.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0"
+  }
+}

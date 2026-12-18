@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/* Palette monochrome : noir et blanc uniquement. */
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.06 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.09 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.115 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.09 0 0);
+  --secondary: oklch(0.16 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.16 0 0);
+  --muted-foreground: oklch(0.64 0 0);
+  --accent: oklch(0.17 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.6 0 0);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(1 0 0 / 22%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-image: radial-gradient(
+      ellipse 70% 45% at 50% -8%,
+      oklch(1 0 0 / 0.07),
+      transparent 70%
+    );
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: oklch(0.985 0 0);
+    color: oklch(0.09 0 0);
+  }
+}
+
+/* Apparition d'un nouvel échange (transcription + traduction). */
+@keyframes exchange-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-exchange {
+  animation: exchange-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Écran de démarrage : apparition du logo puis fondu vers l'interface. */
+@keyframes splash-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-splash-logo {
+  animation: splash-logo-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes splash-logo-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(10px);
+  }
+}
+
+.animate-splash-logo-out {
+  animation: splash-logo-out 0.5s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* Assistant de démarrage : glissement doux entre les étapes. */
+@keyframes step-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes step-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.animate-step-in-forward {
+  animation: step-in-forward 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-step-in-back {
+  animation: step-in-back 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Barres d'onde sonore. */
+@keyframes brume-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Barre de défilement discrète pour le fil de messages. */
+.brume-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(1 0 0 / 12%) transparent;
+}
+
+.brume-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.brume-scroll::-webkit-scrollbar-thumb {
+  background: oklch(1 0 0 / 12%);
+  border-radius: 9999px;
+}
+
+.brume-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Mascotte Plume : flottement, clignements, saut, parole et particules. */
+@keyframes plume-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes plume-shadow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scaleX(0.84);
+  }
+}
+
+@keyframes plume-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes plume-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes plume-pulse-strong {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes plume-mouth-talk {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes plume-hop {
+  0% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  18% {
+    transform: translateY(-13%) scale(0.95, 1.07) rotate(-5deg);
+  }
+  42% {
+    transform: translateY(0) scale(1.07, 0.93) rotate(3deg);
+  }
+  60% {
+    transform: translateY(-6%) scale(0.98, 1.03) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateY(0) scale(1.02, 0.98) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes plume-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes plume-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes plume-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--plume-dx, 0px)),
+        calc(-50% + var(--plume-dy, -60px))
+      )
+      scale(1.05) rotate(var(--plume-rot, 0deg));
+  }
+}
+
+@keyframes plume-fog {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(10px, -12px) scale(1.08);
+  }
+}
+
+.plume-float {
+  animation: plume-bob 2.8s ease-in-out infinite;
+}
+
+.plume-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plume-shadow 2.8s ease-in-out infinite;
+}
+
+.plume-blink {
+  transform-origin: 32px 33px;
+  animation: plume-blink 4.6s ease-in-out infinite;
+}
+
+.plume-wave {
+  animation: plume-pulse 2s ease-in-out infinite;
+}
+
+.plume-waves-strong .plume-wave {
+  animation-name: plume-pulse-strong;
+  animation-duration: 0.75s;
+}
+
+.plume-waves-strong .plume-wave:nth-child(2n) {
+  animation-delay: 0.18s;
+}
+
+.plume-mouth-talk {
+  transform-origin: 32px 38px;
+  animation: plume-mouth-talk 0.22s ease-in-out infinite;
+}
+
+.plume-hop {
+  animation: plume-hop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 85%;
+}
+
+.plume-bubble {
+  animation: plume-bubble-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.plume-caret {
+  animation: plume-caret 0.9s steps(2, start) infinite;
+}
+
+.plume-burst-particle {
+  animation: plume-burst 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--plume-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.plume-fog {
+  animation: plume-fog 9s ease-in-out infinite;
+}
+
+.plume-fog-slow {
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+.plume-stage-grid {
+  background-image: radial-gradient(oklch(1 0 0 / 8%) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 78%
+  );
+}
+
+/* Plume marche doucement le long du bas de la fenêtre. */
+@keyframes plume-stroll {
+  from {
+    left: 24%;
+  }
+  to {
+    left: 76%;
+  }
+}
+
+@keyframes plume-walk {
+  from {
+    transform: rotate(-2deg) translateY(0);
+  }
+  to {
+    transform: rotate(2deg) translateY(-1.5px);
+  }
+}
+
+.plume-stroll {
+  animation: plume-stroll 9s ease-in-out infinite alternate;
+}
+
+.plume-walk {
+  transform-origin: 50% 90%;
+  animation: plume-walk 0.55s ease-in-out infinite alternate;
+}

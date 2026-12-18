@@ -1,0 +1,85 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  width="64"
+  height="64"
+  fill="none"
+>
+  <defs>
+    <linearGradient id="brume-body" x1="32" y1="16" x2="32" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+
+    <style>
+      .brume-float {
+        animation: brume-bob 2.8s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .brume-blink {
+        animation: brume-eye 4.5s infinite;
+        transform-origin: 32px 33px;
+      }
+      .brume-wave {
+        animation: brume-pulse 2s ease-in-out infinite;
+      }
+      @keyframes brume-bob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2.5px); }
+      }
+      @keyframes brume-eye {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.1); }
+      }
+      @keyframes brume-pulse {
+        0%, 100% { opacity: 0.25; }
+        50% { opacity: 0.75; }
+      }
+    </style>
+  </defs>
+
+  <!-- Petite ombre douce au sol -->
+  <ellipse cx="32.5" cy="56" rx="15" ry="2.2" fill="#000000" opacity="0.25" />
+
+  <g class="brume-float">
+    <!-- Ondes audio sur les côtés -->
+    <path
+      class="brume-wave"
+      d="M 7.5 29 C 5 32, 5 36, 7.5 39"
+      stroke="#7DD3FC"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+    <path
+      class="brume-wave"
+      d="M 57 29 C 59.5 32, 59.5 36, 57 39"
+      stroke="#7DD3FC"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+
+    <!-- Pattes arrière (un peu plus foncées pour la profondeur) -->
+    <line x1="25" y1="43" x2="25" y2="51" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round" />
+    <line x1="40" y1="43" x2="40" y2="51" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round" />
+
+    <!-- Pattes avant -->
+    <line x1="20" y1="43" x2="20" y2="52.5" stroke="#CBD5E1" stroke-width="3.4" stroke-linecap="round" />
+    <line x1="45" y1="43" x2="45" y2="52.5" stroke="#CBD5E1" stroke-width="3.4" stroke-linecap="round" />
+
+    <!-- Corps en nuage/blob de brume -->
+    <path
+      d="M 16 42 C 12 42, 10 38, 11 33 C 12 27, 17 24, 21 25 C 23 18, 31 16, 37 19 C 42 17, 49 20, 50 26 C 54 27, 55 33, 53 38 C 52 42, 48 44, 44 44 L 20 44 C 18 44, 17 43, 16 42 Z"
+      fill="url(#brume-body)"
+    />
+
+    <!-- Joues douces -->
+    <ellipse cx="18.5" cy="37.5" rx="2.4" ry="1.2" fill="#7DD3FC" opacity="0.45" />
+    <ellipse cx="46" cy="37.5" rx="2.4" ry="1.2" fill="#7DD3FC" opacity="0.45" />
+
+    <!-- Yeux bien écartés -->
+    <g class="brume-blink">
+      <rect x="22" y="30" width="3.5" height="6" rx="1.75" fill="#0F172A" />
+      <rect x="39" y="30" width="3.5" height="6" rx="1.75" fill="#0F172A" />
+    </g>
+  </g>
+</svg>

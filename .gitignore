@@ -1,0 +1,31 @@
+# Dependencies
+node_modules
+
+# Local agent instructions
+AGENTS.md
+
+# Environment and secrets
+.env
+.env.*
+
+# Build output
+dist
+dist-ssr
+
+# Editor
+.vscode
+.idea
+*.local
+
+# Rust / Tauri
+src-tauri/target
+src-tauri/gen/schemas
+src-tauri/native
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

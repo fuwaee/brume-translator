@@ -1,0 +1,40 @@
+[package]
+name = "brume"
+version = "0.1.0"
+description = "Traduction vocale en temps réel pour VRChat"
+authors = ["Brume"]
+edition = "2021"
+
+[lib]
+name = "brume_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "0.15"
+# Bibliothèques natives liées en dynamique (shared) pour pouvoir utiliser le
+# fournisseur CUDA d'ONNX Runtime ; voir src-tauri/.cargo/config.toml et
+# scripts/setup-sherpa-cuda.mjs.
+sherpa-onnx = { version = "2.0.4", default-features = false, features = ["shared"] }
+bzip2 = "0.4"
+tar = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+ureq = "2.12"
+
+# Détection automatique du matériel (RAM, processeur) pour l'assistant.
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_SystemInformation"] }
+
+# Décompression bzip2 rapide aussi en développement : sinon l'extraction du
+# modèle (~640 Mo) prend plusieurs minutes en profil debug.
+[profile.dev.package.bzip2-sys]
+opt-level = 3
+
+[profile.dev.package.bzip2]
+opt-level = 3
